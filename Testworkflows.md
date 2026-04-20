@@ -31,3 +31,5 @@
 /reqrt testsetup        ← fertige Closed-Session mit 2 Raids einfügen
 /reqrt testunassigned   ← Unassigned-Raid-Snapshot einfügen
 ```
+
+## Delete all Testsessions
