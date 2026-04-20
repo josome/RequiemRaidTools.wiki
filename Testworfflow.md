@@ -1,10 +1,11 @@
 ## Kompletter Loot-Flow (Prio → Roll → Assign):
-
-* /reqrt start            ← aktive Session anlegen (falls keine da)
-* /reqrt testprio         ← Item aus Inventar + Fake-Kandidaten setzen
-* /reqrt testroll         ← Roll-Ergebnisse + FinalizeRoll → Assign-Button erscheint
-* → Assign-Button klicken
-* → close active session
+```C
+/reqrt start            ← aktive Session anlegen (falls keine da)
+/reqrt testprio         ← Item aus Inventar + Fake-Kandidaten setzen
+/reqrt testroll         ← Roll-Ergebnisse + FinalizeRoll → Assign-Button erscheint
+→ Assign-Button klicken
+→ close active session
+```
 
 ## PendingLoot-Tab manuell (echtes <-Klick-Verhalten):
 ```C
