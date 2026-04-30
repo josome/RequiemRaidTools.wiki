@@ -7,6 +7,31 @@ SESSION_SYNC ist eine Whisper-Serie (1:1) und kein Broadcast.
 
 ---
 
+## Auslöser → Telegramme
+
+| Auslöser | Seite | Telegramme |
+|---|---|---|
+| `PLAYER_LOGIN` (3s verzögert, kein ML, keine Session) | Observer | [`RAID_QUERY`](#raid_query) |
+| `GROUP_ROSTER_UPDATE` / `RAID_ROSTER_UPDATE` (ML, Session aktiv) | ML | [`SESSION_START`](#session_start) |
+| `GROUP_ROSTER_UPDATE` / `RAID_ROSTER_UPDATE` (kein ML, keine Session, max 1×/5s) | Observer | [`RAID_QUERY`](#raid_query) |
+| `ENCOUNTER_END` (success=1, ML, Session aktiv) | ML | [`RAID_META`](#raid_meta) + [`ML_ANNOUNCE`](#ml_announce) |
+| `PLAYER_REGEN_ENABLED` (ML, ausstehende Sync-Requests) | ML | [`SESSION_SYNC`](#session_sync-whisper-serie) (Whisper je Observer) |
+| `PLAYER_REGEN_ENABLED` (Observer, pendingRaidQuery) | Observer | [`RAID_QUERY`](#raid_query) |
+| ML startet Session (Button / `/reqrt start`) | ML | [`SESSION_START`](#session_start) + [`ML_ANNOUNCE`](#ml_announce) |
+| ML schließt Session | ML | [`SESSION_END`](#session_end) |
+| ML aktiviert Item (Loot-Fenster / Button) | ML | [`ITEM_ON`](#item_on) |
+| ML bricht Item ab | ML | [`ITEM_OFF`](#item_off) |
+| ML startet Roll | ML | [`ROLL_START`](#roll_start) |
+| ML weist Loot zu | ML | [`ASSIGN`](#assign) |
+| ML trasht Item | ML | [`LOOT_TRASH`](#loot_trash) |
+| Spieler beantragt ML-Übernahme | Kandidat | [`ML_REQUEST`](#ml_request) |
+| ML bestätigt Übernahme | ML | [`ML_ANNOUNCE`](#ml_announce) |
+| ML verweigert Übernahme | ML | [`ML_DENY`](#ml_deny) |
+| Observer empfängt `RAID_QUERY` (ML, kein Kampf) | ML | [`SESSION_SYNC`](#session_sync-whisper-serie) (Whisper) + [`ML_ANNOUNCE`](#ml_announce) |
+| Observer empfängt `RAID_QUERY` (ML oder OBS im Kampf) | ML | *(Request gequeued bis `PLAYER_REGEN_ENABLED`)* |
+
+---
+
 ## Gruppen-Telegramme
 
 ### ITEM_ON
