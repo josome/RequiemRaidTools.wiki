@@ -1,7 +1,7 @@
 # RequiemRaidTools — Comm-Protokoll
 
 Alle Gruppen-Nachrichten werden via `C_ChatInfo.SendAddonMessage(PREFIX, msg, channel)` verschickt.
-Format: `addonVersion|CMD|feld1|feld2|...` (Trennzeichen: `|`)
+Format: `addonVersion\tCMD\tfeld1\tfeld2\t...` (Trennzeichen: Tab `\t`)
 
 SESSION_SYNC ist eine Whisper-Serie (1:1) und kein Broadcast.
 
@@ -37,7 +37,7 @@ SESSION_SYNC ist eine Whisper-Serie (1:1) und kein Broadcast.
 ### ITEM_ON
 **Richtung:** ML → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|ITEM_ON|link|category`  
+**Format:** `version\tITEM_ON\tlink\tcategory`  
 **Größe:** ~80–120 Byte  
 **Auslöser (Receiver):** `Loot.OnCommItemActivate(link, category)` → Player-Popup + Roll-Tab anzeigen
 
@@ -51,7 +51,7 @@ SESSION_SYNC ist eine Whisper-Serie (1:1) und kein Broadcast.
 ### ITEM_OFF
 **Richtung:** ML → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|ITEM_OFF`  
+**Format:** `version\tITEM_OFF`  
 **Größe:** ~20 Byte  
 **Auslöser (Receiver):** `Loot.OnCommItemClear()` → Popup + Roll-Tab leeren
 
@@ -60,7 +60,7 @@ SESSION_SYNC ist eine Whisper-Serie (1:1) und kein Broadcast.
 ### ROLL_START
 **Richtung:** ML → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|ROLL_START|seconds|name1,name2,...`  
+**Format:** `version\tROLL_START\tseconds\tname1,name2,...`  
 **Größe:** ~50–200 Byte  
 **Auslöser (Receiver):** `Loot.OnCommRollStart(seconds, players)` → Roll-Button aktivieren, Countdown starten
 
@@ -74,7 +74,7 @@ SESSION_SYNC ist eine Whisper-Serie (1:1) und kein Broadcast.
 ### ASSIGN
 **Richtung:** ML → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|ASSIGN|player|diff|link|category|quality|prio|boss|sessionID|raidID`  
+**Format:** `version\tASSIGN\tplayer\tdiff\tlink\tcategory\tquality\tprio\tboss\tsessionID\traidID`  
 **Größe:** ~150–250 Byte  
 **Auslöser (Receiver):** `Loot.OnCommAssign(...)` → Gewinner anzeigen, Observer-DB aktualisieren
 
@@ -95,7 +95,7 @@ SESSION_SYNC ist eine Whisper-Serie (1:1) und kein Broadcast.
 ### RAID_QUERY
 **Richtung:** Observer (Late-Joiner) → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|RAID_QUERY|inCombat`  
+**Format:** `version\tRAID_QUERY\tinCombat`  
 **Größe:** ~25 Byte  
 **Auslöser (Receiver):** `GL.OnCommRaidQuery(sender, inCombat)` → ML antwortet mit SESSION_SYNC-Whisper + ML_ANNOUNCE
 
@@ -108,7 +108,7 @@ SESSION_SYNC ist eine Whisper-Serie (1:1) und kein Broadcast.
 ### SESSION_START
 **Richtung:** ML → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|SESSION_START|sessionID|label|startedAt|prioCfg`  
+**Format:** `version\tSESSION_START\tsessionID\tlabel\tstartedAt\tprioCfg`  
 **Größe:** ~100–200 Byte  
 **Auslöser (Receiver):** `GL.OnCommSessionStart(sessionID, label, startedAt, sender, prioCfg)` → Observer legt neue Session an
 
@@ -127,7 +127,7 @@ Beispiel: `1:BiS:Best in Slot;1:Upgr:Upgrade;0::;0::;0::` (~50 Byte)
 ### SESSION_END
 **Richtung:** ML → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|SESSION_END|sessionID|closedAt`  
+**Format:** `version\tSESSION_END\tsessionID\tclosedAt`  
 **Größe:** ~55 Byte  
 **Auslöser (Receiver):** `GL.OnCommSessionEnd(sessionID, closedAt)` → Observer schließt Session
 
@@ -136,7 +136,7 @@ Beispiel: `1:BiS:Best in Slot;1:Upgr:Upgrade;0::;0::;0::` (~50 Byte)
 ### RAID_META
 **Richtung:** ML → alle (nach Boss-Kill)  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|RAID_META|sessionID|raidID|tier|diff|startedAt|closedAt|participants|prioCfg`  
+**Format:** `version\tRAID_META\tsessionID\traidID\ttier\tdiff\tstartedAt\tclosedAt\tparticipants\tprioCfg`  
 **Größe:** ~200–900 Byte (participants-abhängig)  
 **Auslöser (Receiver):** `GL.OnCommRaidMeta(sessionID, raidID, meta, prioCfg)` → Observer speichert Kill-Daten, aktualisiert Prio-Config
 
@@ -158,7 +158,7 @@ Beispiel: `1:BiS:Best in Slot;1:Upgr:Upgrade;0::;0::;0::` (~50 Byte)
 ### LOOT_TRASH
 **Richtung:** ML → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|LOOT_TRASH|link|sessionID|raidID`  
+**Format:** `version\tLOOT_TRASH\tlink\tsessionID\traidID`  
 **Größe:** ~100–150 Byte  
 **Auslöser (Receiver):** direkter DB-Eintrag in `trashedLoot` der Ziel-Session
 
@@ -167,7 +167,7 @@ Beispiel: `1:BiS:Best in Slot;1:Upgr:Upgrade;0::;0::;0::` (~50 Byte)
 ### ML_ANNOUNCE
 **Richtung:** aktueller oder neuer ML → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|ML_ANNOUNCE|mlName`  
+**Format:** `version\tML_ANNOUNCE\tmlName`  
 **Größe:** ~45 Byte  
 **Auslöser (Receiver):** `GL.OnCommMLAnnounce(mlName)` → alle setzen `mlName` in DB + Titelleiste
 
@@ -176,7 +176,7 @@ Beispiel: `1:BiS:Best in Slot;1:Upgr:Upgrade;0::;0::;0::` (~50 Byte)
 ### ML_REQUEST
 **Richtung:** ML-Kandidat → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|ML_REQUEST|claimantName`  
+**Format:** `version\tML_REQUEST\tclaimantName`  
 **Größe:** ~45 Byte  
 **Auslöser (Receiver):** `GL.OnCommMLRequest(claimantName, sender)` → aktueller ML bekommt Übernahme-Anfrage
 
@@ -185,7 +185,7 @@ Beispiel: `1:BiS:Best in Slot;1:Upgr:Upgrade;0::;0::;0::` (~50 Byte)
 ### ML_DENY
 **Richtung:** aktueller ML → alle  
 **Transport:** RAID / PARTY / SAY  
-**Format:** `version|ML_DENY|claimantName`  
+**Format:** `version\tML_DENY\tclaimantName`  
 **Größe:** ~40 Byte  
 **Auslöser (Receiver):** `GL.OnCommMLDeny(claimantName)` → Kandidat bekommt Absage
 
