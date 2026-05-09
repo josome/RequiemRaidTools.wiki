@@ -12,7 +12,7 @@ RequiemRaidTools kennt drei UI-Ebenen, abhängig von der Rolle des Spielers im R
 
 > **Außerhalb eines Raids** (solo, Dungeon, kein Raid): Player Mode ist inaktiv → volles Hauptfenster für alle. Der ML-Toggle (`/reqrt ml`) bleibt immer zugänglich.
 
----
+---Prio
 
 ## Player Mode
 
