@@ -76,7 +76,7 @@ SESSION_SYNC ist eine Whisper-Serie (1:1) und kein Broadcast.
 **Transport:** RAID / PARTY / SAY  
 **Format:** `version\tASSIGN\tplayer\tdiff\tlink\tcategory\tquality\tprio\tboss\tsessionID\traidID`  
 **Größe:** ~150–250 Byte  
-**Auslöser (Receiver):** `Loot.OnCommAssign(...)` → Gewinner anzeigen, Observer-DB aktualisieren
+**Auslöser (Receiver):** `Loot.OnCommAssign(...)` → Gewinner-Popup anzeigen + raidMeta-Self-Healing (ab v1.0.1.31 **kein** lootLog-Append mehr beim Observer)
 
 | Feld | Typ | Beispiel |
 |---|---|---|
@@ -160,7 +160,7 @@ Beispiel: `1:BiS:Best in Slot;1:Upgr:Upgrade;0::;0::;0::` (~50 Byte)
 **Transport:** RAID / PARTY / SAY  
 **Format:** `version\tLOOT_TRASH\tlink\tsessionID\traidID`  
 **Größe:** ~100–150 Byte  
-**Auslöser (Receiver):** direkter DB-Eintrag in `trashedLoot` der Ziel-Session
+**Auslöser (Receiver):** `HandleLootTrash(...)` — ab v1.0.1.31 **kein** DB-Eintrag mehr (Slim-Sync); Handler bleibt nur registriert, damit live empfangene Telegramme keine Warnung auslösen
 
 ---
 
@@ -203,10 +203,15 @@ Die Serie besteht aus mehreren Whisper-Nachrichten im gleichen Format wie die Gr
 |---|---|
 | `SESSION_START` | Session-Metadaten + Prio-Config |
 | `RAID_META` (1×) | pro gespeichertem Kill |
-| `ASSIGN` (n×) | pro vergebenem Loot-Eintrag |
-| `LOOT_TRASH` (n×) | pro weggetrashtem Item |
 
-**Gesamtgröße:** ~500–5000 Byte (abhängig von Session-Länge)
+**Slim-Sync (ab v1.0.1.31):** SESSION_SYNC überträgt nur noch die **offene Session**
+(SESSION_START + RAID_META). Die Loot-Historie (`ASSIGN`/`LOOT_TRASH`) wird **nicht**
+mehr nachgespielt — sie bleibt beim ML. Observer pflegen keinen eigenen `lootLog`/
+`trashedLoot` mehr; Würfeln, Item-Announce und Gewinner-Popup laufen unverändert über
+die Live-Telegramme. Ein ML-Wechsel überträgt die Historie bei Bedarf manuell via
+JSON-Export/-Import.
+
+**Gesamtgröße:** ~200–1000 Byte (nur noch Session-Metadaten + Kills)
 
 ---
 
